@@ -3,7 +3,7 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UserEntity } from '../entities/user.entity';
 import { IUserRepository } from 'src/domain/repositories/user.repository';
-import { UserModel } from 'src/domain/models/user.model';
+import { UserModel, UserRole } from 'src/domain/models/user.model';
 
 @Injectable()
 export class UserRepository implements IUserRepository {

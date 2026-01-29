@@ -11,10 +11,10 @@ export class ProjectRepository implements IProjectRepository {
     @InjectRepository(ProjectEntity)
     private readonly projectRepository: Repository<ProjectEntity>,
   ) {}
-  x;
 
   async save(project: ProjectModel): Promise<ProjectModel> {
     const entity = this.projectRepository.create(project);
+
     return await this.projectRepository.save(entity);
   }
 

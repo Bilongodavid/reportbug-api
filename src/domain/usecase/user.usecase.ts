@@ -1,5 +1,5 @@
 import { HashPassword } from 'src/shared/utils/hash-password.util';
-import { UserModel } from '../models/user.model';
+import { UserModel, UserRole } from '../models/user.model';
 import { IUserRepository } from '../repositories/user.repository';
 import otpGenerator from 'otp-generator';
 import { IException } from '../interfaces/exceptions.interface';
@@ -31,6 +31,8 @@ export class UserUseCase {
       upperCaseAlphabets: false,
       specialChars: false,
     });
+    userData.isActive = false;
+    userData.role = UserRole.USER;
 
     await this.mailer.send(
       userData.email,
@@ -56,6 +58,7 @@ export class UserUseCase {
 
   async login(userData: UserModel): Promise<UserModel> {
     const user = await this.userRepository.findByEmail(userData.email);
+
     if (
       !user ||
       !(await HashPassword.cHash(userData.password, user.password))

@@ -8,7 +8,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalFilters(new AllExceptionFilter());
   const config = new DocumentBuilder()
-    .setTitle('Toga API')
+    .setTitle('Task API')
     .setDescription("Documentation de l'API")
     .setVersion('1.0')
     .addBearerAuth()
