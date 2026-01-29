@@ -35,3 +35,4 @@ export class CreateProjectDto {
   @IsOptional()
   isActive?: boolean;
 }
+export class UpdateProjectDto extends PartialType(CreateProjectDto) {}

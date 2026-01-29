@@ -5,8 +5,11 @@ import {
   OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
 } from 'typeorm';
 import { ProjectMarkEntity } from './project-mark.entity';
+import { UserEntity } from './user.entity';
 
 @Entity('projects')
 export class ProjectEntity {
@@ -17,7 +20,7 @@ export class ProjectEntity {
   name: string;
 
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description?: string;
 
   @Column({ default: true })
   isActive: boolean;
@@ -31,7 +34,12 @@ export class ProjectEntity {
   @UpdateDateColumn()
   updatedAt: Date;
 
-  createBy:any;
-  updateBy:any;
+  @Column()
+  createdById: string;
 
+  @ManyToOne(() => UserEntity, (user) => user.projects, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'createdById' })
+  createdBy: UserEntity;
 }

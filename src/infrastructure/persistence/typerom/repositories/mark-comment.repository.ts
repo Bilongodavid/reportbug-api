@@ -1,4 +1,4 @@
-import { IMarkCommentRepository } from './../../../domain/repositories/mark-comment.repository';
+import { IMarkCommentRepository } from '../../../../domain/repositories/mark-comment.repository';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

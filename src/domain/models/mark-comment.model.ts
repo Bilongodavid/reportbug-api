@@ -1,4 +1,5 @@
 import { ProjectMarkModel } from './project-mark.model';
+import { UserModel } from './user.model';
 
 export class MarkCommentModel {
   id: string;
@@ -7,4 +8,6 @@ export class MarkCommentModel {
   content: string;
   createdAt: Date;
   updatedAt: Date;
+  userId: string;
+  user: UserModel;
 }

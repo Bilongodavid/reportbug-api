@@ -9,7 +9,6 @@ export class ProjectMarkModel {
   url: string;
   x: number;
   y: number;
-  comment: string;
   category: BugCategory;
   comments: MarkCommentModel[];
   createdAt: Date;

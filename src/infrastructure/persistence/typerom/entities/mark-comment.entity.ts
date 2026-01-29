@@ -8,6 +8,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { ProjectMarkEntity } from './project-mark.entity';
+import { UserEntity } from './user.entity';
 
 @Entity('mark_comments')
 export class MarkCommentEntity {
@@ -22,6 +23,15 @@ export class MarkCommentEntity {
   })
   @JoinColumn({ name: 'markId' })
   mark: ProjectMarkEntity;
+
+  @Column()
+  userId: string;
+
+  @ManyToOne(() => UserEntity, (user) => user.comments, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'userId' })
+  user: UserEntity;
 
   @Column({ type: 'text' })
   content: string;

@@ -30,7 +30,7 @@ export class ProjectMarkEntity {
   @ManyToOne(() => ProjectEntity, (project) => project.marks, {
     onDelete: 'CASCADE',
   })
-  @JoinColumn({ name: 'projectId', referencedColumnName: 'projectId' })
+  @JoinColumn({ name: 'projectId', referencedColumnName: 'id' })
   project: ProjectEntity;
 
   @Column({ type: 'text' })
@@ -41,9 +41,6 @@ export class ProjectMarkEntity {
 
   @Column({ type: 'float' })
   y: number;
-
-  @Column({ type: 'text' })
-  comment: string;
 
   @Column({
     type: 'enum',

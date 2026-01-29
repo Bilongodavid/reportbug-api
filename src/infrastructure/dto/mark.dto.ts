@@ -1,109 +1,100 @@
+import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import {
-  IsString,
+  IsEnum,
   IsNotEmpty,
   IsNumber,
-  IsEnum,
-  IsUrl,
   IsOptional,
-  ValidateNested,
-  IsObject,
-  IsArray,
+  IsString,
+  IsUUID,
+  IsUrl,
   MaxLength,
 } from 'class-validator';
-import { Type } from 'class-transformer';
-import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { BugCategory } from 'src/domain/enums/bug-category.enum';
 
-export class CreateMarkDto {
-  @ApiProperty({ example: 'POC-MARKER-KEY-12345' })
-  @IsString()
-  @IsNotEmpty()
+export class CreateProjectMarkDto {
+  @ApiProperty({ description: 'ID du projet', example: 'uuid-project' })
+  @IsUUID('4', { message: "L'identifiant du projet doit être un UUID valide" })
   projectId: string;
 
-  @ApiProperty({ example: 'https://example.com/page' })
-  @IsUrl()
-  @IsNotEmpty()
+  @ApiProperty({
+    description: 'URL de la page marquée',
+    example: 'https://site.com/page',
+  })
+  @IsUrl({}, { message: "L'URL doit être valide" })
   url: string;
 
-  @ApiProperty({ example: 150.5, description: 'Position X absolue' })
-  @IsNumber()
-  @IsNotEmpty()
+  @ApiProperty({ description: 'Position X du mark', example: 120.5 })
+  @IsNumber({}, { message: 'La position X doit être un nombre' })
   x: number;
 
-  @ApiProperty({ example: 200.75, description: 'Position Y absolue' })
-  @IsNumber()
-  @IsNotEmpty()
+  @ApiProperty({ description: 'Position Y du mark', example: 340.8 })
+  @IsNumber({}, { message: 'La position Y doit être un nombre' })
   y: number;
 
   @ApiProperty({
-    example: 'Le bouton ne fonctionne pas correctement',
-    description: 'Description du bug',
-  })
-  @IsString()
-  @IsNotEmpty()
-  comment: string;
-
-  @ApiProperty({
+    description: 'Catégorie du mark',
     enum: BugCategory,
     example: BugCategory.BUG,
-    description: 'Catégorie du bug',
   })
-  @IsEnum(BugCategory)
-  @IsNotEmpty()
+  @IsEnum(BugCategory, {
+    message:
+      'La catégorie doit être : bug, ui_ux, content, performance ou improvement',
+  })
   category: BugCategory;
 
   // ===== ANCRAGE BASIQUE =====
-  @ApiPropertyOptional({ example: 'button.submit-btn' })
-  @IsString()
+
+  @ApiPropertyOptional({ description: 'Sélecteur CSS principal' })
   @IsOptional()
+  @IsString({ message: 'Le selector doit être une chaîne de caractères' })
   selector?: string;
 
-  @ApiPropertyOptional({ example: 'marker-abc123' })
-  @IsString()
+  @ApiPropertyOptional({ description: 'Identifiant du marqueur' })
   @IsOptional()
-  @MaxLength(100)
+  @IsString({ message: 'Le markerId doit être une chaîne de caractères' })
+  @MaxLength(100, {
+    message: 'Le markerId ne doit pas dépasser 100 caractères',
+  })
   markerId?: string;
 
-  @ApiPropertyOptional({ example: 10.5 })
-  @IsNumber()
+  @ApiPropertyOptional({ description: 'Offset X relatif' })
   @IsOptional()
+  @IsNumber({}, { message: "L'offset X relatif doit être un nombre" })
   relativeOffsetX?: number;
 
-  @ApiPropertyOptional({ example: 15.2 })
-  @IsNumber()
+  @ApiPropertyOptional({ description: 'Offset Y relatif' })
   @IsOptional()
+  @IsNumber({}, { message: "L'offset Y relatif doit être un nombre" })
   relativeOffsetY?: number;
 
-  // ===== ANCRAGE ENRICHI v2 =====
+  // ===== ANCRAGE ENRICHI =====
+
   @ApiPropertyOptional({
-    example: ['div.container', 'section.main', 'button.submit'],
-    description: 'Liste des sélecteurs parents (max 3 niveaux)',
+    description: 'Sélecteurs parents (chemin DOM)',
+    type: [String],
   })
-  @IsArray()
-  @IsString({ each: true })
   @IsOptional()
   parentSelectors?: string[];
 
-  @ApiPropertyOptional({
-    example: 'Envoyer le formulaire',
-    description: "50 premiers caractères du texte de l'élément",
-  })
-  @IsString()
+  @ApiPropertyOptional({ description: 'Texte visible associé' })
   @IsOptional()
-  @MaxLength(50)
+  @IsString({ message: 'Le textContent doit être une chaîne de caractères' })
+  @MaxLength(50, {
+    message: 'Le textContent ne doit pas dépasser 50 caractères',
+  })
   textContent?: string;
 
-  @ApiPropertyOptional({ example: 'btn btn-primary active' })
-  @IsString()
+  @ApiPropertyOptional({ description: 'Classes CSS associées' })
   @IsOptional()
+  @IsString({ message: 'La className doit être une chaîne de caractères' })
   className?: string;
 
   @ApiPropertyOptional({
-    example: { 'data-id': '123', 'data-action': 'submit' },
-    description: "Tous les data-* attributes de l'élément",
+    description: 'Attributs data-* sous forme clé/valeur',
+    example: { 'data-id': '123' },
   })
-  @IsObject()
   @IsOptional()
   dataAttributes?: Record<string, string>;
 }
 
+export class UpdateProjectMarkDto extends PartialType(CreateProjectMarkDto) {}
