@@ -7,6 +7,7 @@ import { AllExceptionFilter } from './infrastructure/exceptions/domain-exception
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalFilters(new AllExceptionFilter());
+  app.enableCors();
   const config = new DocumentBuilder()
     .setTitle('Task API')
     .setDescription("Documentation de l'API")
