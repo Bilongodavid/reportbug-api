@@ -10,7 +10,7 @@ async function bootstrap() {
   app.enableCors();
   const config = new DocumentBuilder()
     .setTitle('Task API')
-    .setDescription("Documentation de l'API")
+    .setDescription("Documentation de l'API 1")
     .setVersion('1.0')
     .addBearerAuth()
     .build();
