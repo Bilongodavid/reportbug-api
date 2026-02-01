@@ -77,7 +77,7 @@ import { ProjectMarkService } from './services/project-mark.service';
         const jwtConfig: IJwtConfig = {
           accessSecret: config.get('JWT_ACCESS_SECRET') || '',
           refreshSecret: config.get('JWT_EXPIRE_ACCESSJWT_REFRESH_SECRET') || '',
-          accessExpiration: Number(config.get('')),
+          accessExpiration: Number(config.get('JWT_EXPIRE_ACCESS')),
           refreshExpiration: Number(config.get('JWT_EXPIRE_REFRESH')),
         };
         return new UserUseCase(repo, ex, mailer, jwt, jwtConfig);

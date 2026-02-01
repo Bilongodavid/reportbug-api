@@ -68,19 +68,30 @@ export class UserUseCase {
       });
     }
 
-    const payload = { sub: user.id, username: user.email };
 
+    const payload = { sub: user.id, username: user.email };
+try {
+  
     user.accessToken = this.jwt.sign(
       payload,
       this.jwtConfig.accessSecret,
       this.jwtConfig.accessExpiration,
     );
 
+
     user.refreshToken = this.jwt.sign(
       payload,
       this.jwtConfig.refreshSecret,
       this.jwtConfig.refreshExpiration,
     );
+} catch (error) {
+  console.log(error);
+  
+  throw this.exception.badRequestException({
+    message: ERROR_MESSAGES.INVALID_CREDENTIALS,
+  });
+}
+
 
     return user;
   }
