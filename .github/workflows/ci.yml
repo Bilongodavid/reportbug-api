@@ -64,5 +64,6 @@ jobs:
           username: root
           password: 3o?iY5rozvJ68YWKQDUV
           script: |
+            cd ${{ secrets.WORK_DIR }}
             git pull origin main
             docker compose up -d --build
