@@ -61,6 +61,20 @@ jobs:
           username: root
           password: 3o?iY5rozvJ68YWKQDUV
           script: |
-            cd ${{ secrets.WORK_DIR }}
-            git pull origin main
+            # On se déplace dans le dossier du projet (IMPORTANT)
+            # Si WORK_DIR n'est pas défini, on utilise un chemin par défaut
+            TARGET_DIR=${{ secrets.WORK_DIR }}
+            if [ -z "$TARGET_DIR" ]; then TARGET_DIR="/root/reportbug-api"; fi
+
+            mkdir -p $TARGET_DIR
+            cd $TARGET_DIR
+
+            if [ ! -d ".git" ]; then
+              echo "Le dossier n'est pas un dépôt Git, on clone..."
+              git clone https://github.com/reportbugapp/reportbug-api.git .
+            else
+              echo "Mise à jour du code..."
+              git pull origin main
+            fi
+
             docker compose up -d --build
