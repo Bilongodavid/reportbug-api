@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ui-test-task-db
+    restart: always
+    environment:
+      POSTGRES_USER: ui_test_task
+      POSTGRES_PASSWORD: ui_test_task
+      POSTGRES_DB: ui_test_task
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ui-test-task-app
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgres://ui_test_task:ui_test_task@db:5432/ui_test_task
+      EMAIL_USER_ADMIN: davidlecodeur@gmail.com
+      PASSWORD_EMAIL: xugocddqnfhtafus
+      JWT_ACCESS_SECRET: skdjfhgqwertyuiopzxcvbnmasdfghjkl123456
+      JWT_REFRESH_SECRET: asdfghjklqwertyuiopzxcvbnm987654321
+      JWT_EXPIRE_ACCESS: 86400
+      JWT_EXPIRE_REFRESH: 2592000
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
