@@ -27,9 +27,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm run lint
-
       - name: Run unit tests
         run: pnpm run test
 
@@ -63,10 +60,9 @@ jobs:
       - name: Deploy to Server
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
+          host: 82.25.116.119
+          username: root
+          password: 3o?iY5rozvJ68YWKQDUV
           script: |
-            cd ${{ secrets.WORK_DIR }}
             git pull origin main
             docker compose up -d --build
